@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>#197 Form Builder Drag-Drop - Advanced</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="15" height="15" rx="3" fill="#f2762e"/><rect x="27" y="6" width="15" height="15" rx="3" fill="none" stroke="#e8ecf3" stroke-width="3"/><rect x="6" y="27" width="15" height="15" rx="3" fill="none" stroke="#e8ecf3" stroke-width="3"/><path d="M34.5 27v15M27 34.5h15" stroke="#f2762e" stroke-width="3.4" stroke-linecap="round"/></svg>
+    <div>
+      <h1>FormForge</h1>
+      <p class="sub">#197 | Form Builder Drag-Drop | <span class="lvl">Advanced</span></p>
+    </div>
+  </div>
+  <div class="head-stats">
+    <div><strong id="statForms">-</strong><span>Forms</span></div>
+    <div><strong id="statFields">-</strong><span>Fields</span></div>
+    <div><strong id="statSubmissions">-</strong><span>Submissions</span></div>
+  </div>
+</header>
+
+<div class="banner">Demo form builder. Forms and submissions are stored only in this browser (localStorage). Nothing is published or sent anywhere; the generated HTML snippet is yours to copy and host yourself. Seeded submissions are labelled SAMPLE.</div>
+
+<nav class="tabs" aria-label="Sections">
+  <button type="button" class="tab active" data-tab="forms">My Forms</button>
+  <button type="button" class="tab" data-tab="builder">Builder</button>
+  <button type="button" class="tab" data-tab="submissions">Submissions</button>
+</nav>
+
+<main>
+  <section id="tab-forms" class="panel active">
+    <div class="toolbar">
+      <input id="searchInput" type="search" placeholder="Search forms by title" aria-label="Search forms">
+      <select id="sortSelect" aria-label="Sort forms">
+        <option value="new">Newest first</option><option value="title">Title A-Z</option>
+        <option value="fields">Most fields</option><option value="submissions">Most submissions</option>
+      </select>
+      <button type="button" id="newFormBtn" class="btn primary">+ New form</button>
+    </div>
+    <p id="formCount" class="muted"></p>
+    <div id="formGrid" class="grid"></div>
+    <p id="formEmpty" class="empty" hidden>No forms match. Create a new form to get started.</p>
+
+    <hr>
+    <h3>Import form schema (JSON)</h3>
+    <p class="muted">Paste a form schema exported from FormForge. It is validated and added as a new form with no submissions.</p>
+    <textarea id="importText" rows="4" placeholder="Paste form schema JSON here"></textarea>
+    <div class="actions">
+      <button type="button" id="importBtn" class="btn">Import form</button>
+    </div>
+    <p id="importMsg" class="muted" role="status"></p>
+  </section>
+
+  <section id="tab-builder" class="panel">
+    <div class="builder-head">
+      <label class="grow">Form title *
+        <input id="fTitle" type="text" maxlength="90" placeholder="e.g. Event Registration">
+      </label>
+      <label class="grow">Description
+        <input id="fDesc" type="text" maxlength="300" placeholder="Shown above the form">
+      </label>
+      <label>Submit button text
+        <input id="fSubmitText" type="text" maxlength="40" value="Submit">
+      </label>
+    </div>
+    <p id="builderMsg" class="muted" role="status"></p>
+
+    <div class="builder-layout">
+      <aside class="palette" aria-label="Field palette">
+        <h3>Fields</h3>
+        <p class="muted small">Drag a field onto the canvas, or click to add it.</p>
+        <div id="paletteItems"></div>
+      </aside>
+
+      <div class="canvas-wrap">
+        <h3>Canvas</h3>
+        <div id="canvas" aria-label="Form canvas. Drop fields here.">
+          <p id="canvasEmpty" class="empty">No fields yet. Drag or click a field type on the left to add it here.</p>
+          <div id="canvasFields"></div>
+        </div>
+        <div class="actions">
+          <button type="button" id="saveFormBtn" class="btn primary">Save form</button>
+          <button type="button" id="exportSchemaBtn" class="btn">Export schema JSON</button>
+          <button type="button" id="genHtmlBtn" class="btn">Generate HTML snippet</button>
+        </div>
+        <p id="saveError" class="error" role="alert"></p>
+        <label class="full" id="outputWrap" hidden>Output (copy this)
+          <textarea id="outputText" rows="9" readonly></textarea>
+        </label>
+        <div class="actions" id="outputActions" hidden>
+          <button type="button" id="copyOutputBtn" class="btn small">Copy output</button>
+          <button type="button" id="downloadOutputBtn" class="btn small">Download output</button>
+        </div>
+      </div>
+
+      <aside class="side-col">
+        <div class="settings-box">
+          <h3>Field settings</h3>
+          <div id="fieldSettings">
+            <p class="muted">Select a field on the canvas to edit its label, placeholder, options, and required rule.</p>
+          </div>
+        </div>
+        <div class="preview-box">
+          <h3>Live preview</h3>
+          <div id="preview"></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="tab-submissions" class="panel">
+    <div class="toolbar">
+      <select id="subSelect" aria-label="Choose form for submissions"></select>
+      <input id="subSearch" type="search" placeholder="Search submissions" aria-label="Search submissions">
+      <button type="button" id="exportSubsBtn" class="btn">Export submissions JSON</button>
+      <button type="button" id="clearSubsBtn" class="btn danger">Clear submissions</button>
+    </div>
+    <p id="subMsg" class="muted" role="status"></p>
+    <div id="subList"></div>
+    <p id="subEmpty" class="empty" hidden>No submissions yet. Submit the live preview in the Builder to add one.</p>
+  </section>
+</main>
+
+<div id="toast" class="toast" role="status" hidden></div>
+
+<footer>
+  <p>FormForge - demo drag-drop form builder, local-only data, sample submissions are labelled.</p>
+  <p class="credit">Built by MITHAIGHAR TOUFIQ</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
